@@ -7,7 +7,11 @@ API (US Federal Holidays) when timing around a holiday matters.
 
 This is a monorepo with a Python **LangGraph** backend and a **Next.js** chat UI.
 
-![Architecture](docs/architecture.svg)
+https://github.com/user-attachments/assets/883b3a74-6161-4f1e-8ef3-d0c035477a1c
+
+https://github.com/user-attachments/assets/64b1cb04-62fb-45c0-a352-20274b128bf3
+
+
 
 ```
 ┌──────────────┐     HTTP      ┌─────────────────────────┐     SQL      ┌────────────────────┐
