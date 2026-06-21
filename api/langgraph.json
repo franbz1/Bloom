@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "bloom_security_agent": "agents.bloom_security_agent:make_graph"
+  },
+  "env": ".env"
+}

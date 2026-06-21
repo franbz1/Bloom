@@ -1,0 +1,10 @@
+# Marks `web/` as its own pnpm workspace root so installs never escalate to a
+# parent directory (e.g. the user's home, which also has a pnpm-workspace.yaml).
+packages:
+  - "."
+
+# Dependencies allowed to run install/build scripts (pnpm 10 blocks these by default).
+onlyBuiltDependencies:
+  - esbuild
+  - unrs-resolver
+  - sharp

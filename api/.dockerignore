@@ -1,0 +1,13 @@
+# Never bake secrets into the image — provided via compose `environment`.
+.env
+
+# Local/venv/cache artifacts.
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.langgraph_api/
+tests/
+examples/

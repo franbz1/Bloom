@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.langgraph_api/
+
+# Node / frontend (monorepo)
+node_modules/
+dist/
+build/
+.next/
+
+# Env
+.env
+
+# uv
+# (uv.lock IS committed)
+
+# OS
+.DS_Store
+
+# Claude
+.claude/

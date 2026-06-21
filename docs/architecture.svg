@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="780" viewBox="0 0 1060 780" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .lbl { fill:#334155; font-size:13px; }
+      .sub { fill:#64748b; font-size:11px; }
+      .hd  { font-size:14px; font-weight:700; }
+      .ti  { fill:#1f2937; font-size:22px; font-weight:700; }
+      .tag { fill:#475569; font-size:11px; }
+      .edge { stroke:#475569; stroke-width:1.6; fill:none; }
+      .elbl{ fill:#475569; font-size:11px; }
+    </style>
+  </defs>
+
+  <rect width="1060" height="780" fill="#ffffff"/>
+  <text x="40" y="44" class="ti">Blossom Banking Helper — Architecture</text>
+  <text x="40" y="66" class="sub">Login &amp; Security RAG agent · LangGraph (api) + agent-chat-ui (web) + Postgres/pgvector</text>
+
+  <!-- User -->
+  <rect x="40" y="110" width="120" height="60" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="100" y="138" text-anchor="middle" class="hd" fill="#1f2937">User</text>
+  <text x="100" y="156" text-anchor="middle" class="sub">browser</text>
+
+  <!-- Web -->
+  <rect x="200" y="100" width="190" height="80" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="295" y="126" text-anchor="middle" class="hd" fill="#3730a3">web · :3000</text>
+  <text x="295" y="146" text-anchor="middle" class="lbl">agent-chat-ui (Next.js)</text>
+  <text x="295" y="164" text-anchor="middle" class="sub">streaming chat UI</text>
+
+  <!-- API big box -->
+  <rect x="430" y="92" width="430" height="300" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="450" y="118" class="hd" fill="#5b21b6">api · :2024 — LangGraph server</text>
+
+  <rect x="450" y="132" width="390" height="92" rx="9" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="464" y="153" class="hd" fill="#5b21b6">Bloom security agent</text>
+  <text x="464" y="171" class="sub">LangChain create_agent · warm, login/security scope</text>
+  <text x="464" y="192" class="lbl">• model loop (OpenAI)</text>
+  <text x="464" y="210" class="lbl">• ObservabilityMiddleware — logs tool calls, retrieval hits, latency</text>
+
+  <!-- Tools -->
+  <rect x="450" y="238" width="190" height="84" rx="9" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="545" y="259" text-anchor="middle" class="hd" fill="#5b21b6">search_knowledge_base</text>
+  <text x="545" y="277" text-anchor="middle" class="sub">RAG over the PDFs</text>
+  <text x="545" y="295" text-anchor="middle" class="sub">returns snippets + page</text>
+  <text x="545" y="311" text-anchor="middle" class="sub">+ section + tags</text>
+
+  <rect x="652" y="238" width="188" height="84" rx="9" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="746" y="259" text-anchor="middle" class="hd" fill="#5b21b6">get_us_federal_holidays</text>
+  <text x="746" y="277" text-anchor="middle" class="sub">one public API</text>
+  <text x="746" y="295" text-anchor="middle" class="sub">Nager.Date</text>
+
+  <rect x="450" y="334" width="390" height="44" rx="9" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="464" y="356" class="lbl">Postgres checkpointer — session memory (thread_id)</text>
+  <text x="464" y="372" class="sub">survives restarts · LangSmith tracing when configured</text>
+
+  <!-- Postgres -->
+  <rect x="900" y="92" width="130" height="300" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="965" y="118" text-anchor="middle" class="hd" fill="#155e75">Postgres</text>
+  <text x="965" y="135" text-anchor="middle" class="sub">pgvector · :5432</text>
+  <rect x="916" y="152" width="98" height="70" rx="8" fill="#ffffff" stroke="#22d3ee"/>
+  <text x="965" y="182" text-anchor="middle" class="lbl">vectors</text>
+  <text x="965" y="200" text-anchor="middle" class="sub">embeddings</text>
+  <rect x="916" y="236" width="98" height="70" rx="8" fill="#ffffff" stroke="#22d3ee"/>
+  <text x="965" y="266" text-anchor="middle" class="lbl">checkpoints</text>
+  <text x="965" y="284" text-anchor="middle" class="sub">sessions</text>
+
+  <!-- External services -->
+  <rect x="430" y="430" width="180" height="58" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="520" y="455" text-anchor="middle" class="hd" fill="#9a3412">OpenAI</text>
+  <text x="520" y="473" text-anchor="middle" class="sub">chat model + embeddings</text>
+
+  <rect x="640" y="430" width="160" height="58" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="720" y="455" text-anchor="middle" class="hd" fill="#9a3412">Nager.Date</text>
+  <text x="720" y="473" text-anchor="middle" class="sub">US federal holidays</text>
+
+  <rect x="830" y="430" width="160" height="58" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="910" y="455" text-anchor="middle" class="hd" fill="#9a3412">LangSmith</text>
+  <text x="910" y="473" text-anchor="middle" class="sub">traces (optional)</text>
+
+  <!-- Request-path edges -->
+  <line x1="160" y1="140" x2="198" y2="140" class="edge" marker-end="url(#arrow)"/>
+  <line x1="390" y1="140" x2="428" y2="140" class="edge" marker-end="url(#arrow)"/>
+  <text x="372" y="92" text-anchor="middle" class="elbl">LangGraph SDK / SSE stream</text>
+  <line x1="860" y1="200" x2="898" y2="200" class="edge" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="879" y="186" text-anchor="middle" class="elbl">SQL</text>
+
+  <!-- agent -> external edges -->
+  <line x1="520" y1="224" x2="520" y2="428" class="edge" marker-end="url(#arrow)"/>
+  <line x1="746" y1="322" x2="730" y2="428" class="edge" marker-end="url(#arrow)"/>
+  <line x1="640" y1="360" x2="888" y2="440" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Ingestion strip -->
+  <rect x="40" y="560" width="980" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="60" y="588" class="hd" fill="#166534">Ingestion pipeline (offline / on container start)</text>
+
+  <rect x="60" y="606" width="150" height="104" rx="9" fill="#ffffff" stroke="#4ade80"/>
+  <text x="135" y="652" text-anchor="middle" class="lbl">data/*.pdf</text>
+  <text x="135" y="670" text-anchor="middle" class="sub">6 login/security PDFs</text>
+
+  <rect x="250" y="606" width="170" height="104" rx="9" fill="#ffffff" stroke="#4ade80"/>
+  <text x="335" y="646" text-anchor="middle" class="lbl">load_pdf_pages</text>
+  <text x="335" y="664" text-anchor="middle" class="sub">per page (1-based)</text>
+  <text x="335" y="680" text-anchor="middle" class="sub">preserves page no.</text>
+
+  <rect x="460" y="606" width="210" height="104" rx="9" fill="#ffffff" stroke="#4ade80"/>
+  <text x="565" y="640" text-anchor="middle" class="lbl">chunk — Chonkie</text>
+  <text x="565" y="658" text-anchor="middle" class="sub">+ metadata: page,</text>
+  <text x="565" y="674" text-anchor="middle" class="sub">section_heading, tags</text>
+
+  <rect x="710" y="606" width="150" height="104" rx="9" fill="#ffffff" stroke="#4ade80"/>
+  <text x="785" y="652" text-anchor="middle" class="lbl">embed</text>
+  <text x="785" y="670" text-anchor="middle" class="sub">OpenAI</text>
+
+  <rect x="900" y="606" width="100" height="104" rx="9" fill="#ffffff" stroke="#4ade80"/>
+  <text x="950" y="652" text-anchor="middle" class="lbl">pgvector</text>
+  <text x="950" y="670" text-anchor="middle" class="sub">upsert</text>
+
+  <line x1="210" y1="658" x2="248" y2="658" class="edge" marker-end="url(#arrow)"/>
+  <line x1="420" y1="658" x2="458" y2="658" class="edge" marker-end="url(#arrow)"/>
+  <line x1="670" y1="658" x2="708" y2="658" class="edge" marker-end="url(#arrow)"/>
+  <line x1="860" y1="658" x2="898" y2="658" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- link from search tool to ingestion store -->
+  <line x1="500" y1="322" x2="500" y2="558" class="edge" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="508" y="540" class="elbl">retrieves from pgvector</text>
+</svg>
